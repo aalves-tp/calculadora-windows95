@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000080">
+<meta name="theme-color" content="#008080">
 <title>Calculadora</title>
 <meta name="description" content="Calculadora simples em estilo Windows 95.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -31,6 +31,7 @@
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; margin: 0; background: var(--desk); }
+@media (max-width: 480px) { html, body { background: var(--face); } }
 body { display: flex; justify-content: center; overflow: hidden; overscroll-behavior: none; }
 
 .win {
@@ -49,10 +50,13 @@ body { display: flex; justify-content: center; overflow: hidden; overscroll-beha
   font-synthesis: none;
 }
 
+/* solid teal strip under the iPhone status bar */
+.safe { margin: 0 -3px; flex: none; height: env(safe-area-inset-top, 0px); background: #008080; }
+
 /* title bar */
 .title {
   margin: 0 -3px;
-  padding: calc(3px + env(safe-area-inset-top, 0px)) 6px 3px 6px;
+  padding: 3px 6px 3px 6px;
   background: linear-gradient(90deg, #000080, #1084d0);
   color: #fff;
   display: flex;
@@ -147,6 +151,7 @@ body { display: flex; justify-content: center; overflow: hidden; overscroll-beha
 </head>
 <body>
 <div class="win">
+  <div class="safe" aria-hidden="true"></div>
   <div class="title" aria-hidden="true">
     <div class="ico"></div>
     <div class="name">Calculadora</div>
