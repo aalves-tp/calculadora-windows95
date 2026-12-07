@@ -181,6 +181,21 @@ body { display: flex; justify-content: center; overflow: hidden; overscroll-beha
   function render(t) { display.textContent = fmt(t); }
   function setKeys(on) { keys.forEach(function (k) { k.disabled = !on; }); }
 
+  // Keep the classic pressed-state visible on touch devices as well as mouse.
+  document.querySelectorAll('.btn').forEach(function (btn) {
+    function press() {
+      if (!btn.disabled) btn.classList.add('down');
+    }
+    function release() {
+      btn.classList.remove('down');
+    }
+    btn.addEventListener('pointerdown', press);
+    btn.addEventListener('pointerup', release);
+    btn.addEventListener('pointercancel', release);
+    btn.addEventListener('pointerleave', release);
+    btn.addEventListener('blur', release);
+  });
+
   keys.forEach(function (k) {
     k.addEventListener('click', function () {
       if (done) return;
