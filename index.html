@@ -135,6 +135,9 @@ body { display: flex; justify-content: center; overflow: hidden; overscroll-beha
 .keys { flex: 1.3; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .key { color: var(--blue); font-size: 18px; }
 
+/* flat color behind the status bar: above the CRT overlay, outside the blur */
+.statusfill { position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: #008080; z-index: 100; pointer-events: none; }
+
 /* VGA / CRT look */
 .win { filter: contrast(1.07) saturate(1.1) blur(0.45px); }
 .crt {
@@ -169,6 +172,7 @@ body { display: flex; justify-content: center; overflow: hidden; overscroll-beha
   </main>
 </div>
 <div class="crt" aria-hidden="true"></div>
+<div class="statusfill" aria-hidden="true"></div>
 <script>
 (function () {
   // Work in tenths to avoid floating-point errors
