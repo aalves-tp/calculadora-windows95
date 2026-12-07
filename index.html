@@ -31,14 +31,12 @@
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; margin: 0; background: var(--desk); }
-@media (max-width: 480px) { html, body { background: var(--face); } }
-body { display: flex; justify-content: center; overflow: hidden; overscroll-behavior: none; }
+body { display: flex; justify-content: center; overflow: hidden; overscroll-behavior: none; padding-top: env(safe-area-inset-top, 0px); }
 
 .win {
   width: 100%;
   max-width: 480px;
-  height: 100vh;
-  height: 100dvh;
+  height: 100%;
   background: var(--face);
   box-shadow: var(--raised);
   padding: 0 3px calc(3px + env(safe-area-inset-bottom, 0px));
@@ -49,9 +47,6 @@ body { display: flex; justify-content: center; overflow: hidden; overscroll-beha
   -webkit-user-select: none;
   font-synthesis: none;
 }
-
-/* solid teal strip under the iPhone status bar */
-.safe { margin: 0 -3px; flex: none; height: env(safe-area-inset-top, 0px); background: #008080; }
 
 /* title bar */
 .title {
@@ -135,13 +130,10 @@ body { display: flex; justify-content: center; overflow: hidden; overscroll-beha
 .keys { flex: 1.3; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .key { color: var(--blue); font-size: 18px; }
 
-/* flat color behind the status bar: above the CRT overlay, outside the blur */
-.statusfill { position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: #008080; z-index: 100; pointer-events: none; }
-
 /* VGA / CRT look */
 .win { filter: contrast(1.07) saturate(1.1) blur(0.45px); }
 .crt {
-  position: fixed; inset: 0; z-index: 99; pointer-events: none;
+  position: fixed; inset: env(safe-area-inset-top, 0px) 0 0 0; z-index: 99; pointer-events: none;
   background:
     radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%),
     repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,0.2) 2px, rgba(0,0,0,0.2) 3px),
@@ -154,7 +146,6 @@ body { display: flex; justify-content: center; overflow: hidden; overscroll-beha
 </head>
 <body>
 <div class="win">
-  <div class="safe" aria-hidden="true"></div>
   <div class="title" aria-hidden="true">
     <div class="ico"></div>
     <div class="name">Calculadora</div>
@@ -172,7 +163,6 @@ body { display: flex; justify-content: center; overflow: hidden; overscroll-beha
   </main>
 </div>
 <div class="crt" aria-hidden="true"></div>
-<div class="statusfill" aria-hidden="true"></div>
 <script>
 (function () {
   // Work in tenths to avoid floating-point errors
@@ -229,6 +219,5 @@ body { display: flex; justify-content: center; overflow: hidden; overscroll-beha
   });
 })();
 </script>
-<!-- Pages deployment retry -->
 </body>
 </html>
